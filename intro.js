@@ -9,5 +9,5 @@
   document.addEventListener('animationend', event => {
     if (event.animationName === 'intro-reveal') finish()
   })
-  setTimeout(finish, 4900)
+  setTimeout(finish, 5300)
 })()
