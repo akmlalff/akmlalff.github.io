@@ -16,7 +16,7 @@
   .show-intro .intro {
     --beat: 1.2s;
     --countdown: calc(3 * var(--beat));
-    --green: #38ffa3;
+    --intro-gold: #e7b780;
     position: fixed;
     inset: 0;
     z-index: 1000;
@@ -39,7 +39,7 @@
   .intro-meter {
     flex: 1;
     height: clamp(1.2rem, 2.8vw, 3.5rem);
-    background: #09281a;
+    background: #2b2117;
     mask: repeating-linear-gradient(to right, black 0 78%, transparent 78% 100%);
     mask-size: clamp(7px, .94vw, 20px) 100%;
   }
@@ -49,7 +49,7 @@
     display: block;
     height: 100%;
     width: 100%;
-    background: linear-gradient(to right, transparent 25%, var(--green) 45% 58%, transparent 65%);
+    background: linear-gradient(to right, transparent 25%, var(--intro-gold) 45% 58%, transparent 65%);
     background-size: 200% 100%;
     animation: intro-sweep var(--countdown) linear both;
   }
@@ -110,7 +110,7 @@
   }
 
   .intro-name {
-    color: #e7b780;
+    color: var(--intro-gold);
     font-size: clamp(3rem, 10vw, 6rem);
     font-weight: 850;
     letter-spacing: -.045em;

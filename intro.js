@@ -1,4 +1,5 @@
 (() => {
+  if (performance.getEntriesByType('navigation')[0]?.type !== 'reload') return
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const root = document.documentElement
   const finish = () => root.classList.remove('show-intro')
