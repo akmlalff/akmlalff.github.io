@@ -20,6 +20,26 @@
       }
       .playlist-list { display: grid; gap: 1rem; }
       .playlist-list iframe { border: 0; border-radius: 12px; }
+      .listening-list { padding: 0; list-style: none; margin: 0; }
+      .listening-list li {
+        display: grid;
+        grid-template-columns: 2rem minmax(0, 1fr) auto;
+        gap: .8rem;
+        align-items: center;
+        padding: .9rem 0;
+        border-top: 1px solid var(--line);
+        overflow-wrap: anywhere;
+      }
+      .listening-list a:hover { color: var(--accent); }
+      .listening-list small { display: block; margin-top: .2rem; }
+      .listening-list time, .listening-list .rank {
+        font-variant-numeric: tabular-nums;
+        font-size: .86rem;
+        color: var(--muted);
+      }
+      .listening-list time { text-align: right; }
+      #recent li { grid-template-columns: minmax(0, 1fr) auto; }
+      .listening-list .empty { display: block; }
       @media (max-width: 600px) {
         .top-albums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
@@ -75,13 +95,25 @@
             </div>
           </section>
           <section class="music-section">
-            <h2 class="page-title">Listening history</h2>
-            <a class="profile-link" href="https://www.last.fm/user/aakamai">Recent tracks and monthly charts on Last.fm ↗</a>
+            <h2 class="page-title">Recent tracks</h2>
+            <ul id="recent" class="listening-list"></ul>
+          </section>
+          <section class="music-section">
+            <h2 class="page-title">Top artists (month)</h2>
+            <ol id="artists" class="listening-list"></ol>
+          </section>
+          <section class="music-section">
+            <h2 class="page-title">Top tracks (month)</h2>
+            <ol id="tracks" class="listening-list"></ol>
+          </section>
+          <section class="music-section">
+            <a class="profile-link" href="https://open.spotify.com/user/22ixrbtx4wsrufvosaf2gf3ty">View profile on Spotify ↗</a>
           </section>
         </section>
       </div>
     </main>
     <script src="../posts-data.js?v=4kamai-1"></script>
     <script src="../script.js?v=4kamai-1"></script>
+    <script src="./listening.js"></script>
   </body>
 </html>
