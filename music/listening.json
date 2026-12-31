@@ -154,5 +154,14 @@
       "url": "https://open.spotify.com/track/6A46jG17UumVQLqodsFxuV",
       "artist": "Men I Trust"
     }
-  ]
+  ],
+  "current": {
+    "checkedAt": "2026-12-31T23:35:35.972Z",
+    "track": {
+      "name": "1:05",
+      "url": "https://open.spotify.com/track/4bjNOhOMvqFPflwHIaS7Fw",
+      "artist": "The Black Skirts"
+    },
+    "endsAt": "2026-12-31T23:39:29.657Z"
+  }
 }
