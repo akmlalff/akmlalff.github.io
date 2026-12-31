@@ -12,7 +12,7 @@ function renderListening(id, items, emptyMessage = 'No listening data yet.') {
   }
   items.forEach((item, index) => {
     const row = document.createElement('li')
-    if (id !== 'recent') {
+    if (id === 'artists' || id === 'tracks') {
       const rank = document.createElement('span')
       rank.className = 'rank'
       rank.textContent = index + 1
@@ -44,14 +44,35 @@ function renderListening(id, items, emptyMessage = 'No listening data yet.') {
   })
 }
 
+function renderPlayback(current) {
+  const status = document.getElementById('playback-check')
+  if (!current?.checkedAt) {
+    renderListening('current', [], 'Playback status unavailable.')
+    return
+  }
+  const checked = new Date(current.checkedAt)
+  status.textContent = 'Last checked ' + checked.toLocaleString(undefined, {
+    month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'
+  })
+  const remaining = Date.parse(current.endsAt) - Date.now()
+  if (current.track && remaining > 0) {
+    renderListening('current', [current.track])
+    setTimeout(() => renderListening('current', [], 'Waiting for the next Spotify check.'), remaining)
+  } else {
+    renderListening('current', [], current.track ? 'Waiting for the next Spotify check.' : 'Nothing playing at the last check.')
+  }
+}
+
 async function loadListening() {
   try {
     const response = await fetch('./listening.json', { cache: 'no-cache' })
     if (!response.ok) throw new Error('Unavailable')
     const data = await response.json()
     lists.forEach(id => renderListening(id, data[id]))
+    renderPlayback(data.current)
   } catch {
     lists.forEach(id => renderListening(id, [], 'Listening data is temporarily unavailable.'))
+    renderPlayback(null)
   }
 }
 

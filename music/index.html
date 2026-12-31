@@ -41,6 +41,16 @@
       .listening-list time { text-align: right; }
       #recent li { grid-template-columns: minmax(0, 1fr) auto; }
       .listening-list .empty { display: block; }
+      .now-playing {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: .5rem;
+        margin-bottom: 1rem;
+      }
+      .now-playing h2 { margin: 0; }
+      #current li { grid-template-columns: minmax(0, 1fr); }
       @media (max-width: 600px) {
         .top-albums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
@@ -88,6 +98,13 @@
             </div>
           </section>
           <section class="music-section">
+            <div class="now-playing">
+              <h2 class="page-title">Now playing</h2>
+              <small class="muted" id="playback-check">Updated hourly</small>
+            </div>
+            <ul id="current" class="listening-list" aria-live="polite"></ul>
+          </section>
+          <section class="music-section">
             <h2 class="page-title">Playlists</h2>
             <div class="playlist-list">
               <iframe title="Spotify playlist 1" src="https://open.spotify.com/embed/playlist/5CMq10woukVqGutyn89bE7?utm_source=generator" width="100%" height="152" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
@@ -115,6 +132,6 @@
     </main>
     <script src="../posts-data.js?v=4kamai-1"></script>
     <script src="../script.js?v=4kamai-1"></script>
-    <script src="./listening.js"></script>
+    <script src="./listening.js?v=now-playing"></script>
   </body>
 </html>
