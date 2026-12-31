@@ -1177,97 +1177,123 @@ a {
   opacity: .78;
 }
 
-.achievements-section {
-  margin-top: 1.6rem;
+.achievement-board {
+  --branch: #55534a;
+  --gold: #f3c969;
+  --silver: #c9d1dc;
+  --bronze: #dda775;
+  --indent: clamp(1.35rem, 4vw, 3rem);
+  margin: 2rem 0 0 .75rem;
 }
 
-.achievement-board {
-  display: grid;
-  gap: .85rem;
-  margin-top: .85rem;
+:root[data-theme="light"] .achievement-board {
+  --branch: #cbc6ba;
+  --gold: #8b5c00;
+  --silver: #536479;
+  --bronze: #945128;
 }
 
 .achievement-year-group {
-  display: grid;
-  grid-template-columns: 4.4rem minmax(0, 1fr);
-  gap: .85rem;
-  padding: .85rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
+  position: relative;
+  padding-left: var(--indent);
+  padding-bottom: 2rem;
 }
 
-.achievement-year-group h2 {
-  margin: .05rem 0 0;
-  color: #d6d8dd;
-  font-size: .875rem;
-  font-weight: 650;
+/* Connect the year nodes, ending at the last year. */
+.achievement-year-group:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset: 1rem auto -1rem 0;
+  border-left: 1px solid var(--branch);
+}
+
+.achievement-year-group h3 {
+  margin: 0;
+  font: 400 1.9rem/2rem Georgia, serif;
+  letter-spacing: -.04em;
+  color: var(--accent);
+}
+
+.achievement-year-group h3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1rem;
+  width: .65rem;
+  height: .65rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--accent);
+  transform: translate(-50%, -50%);
+}
+
+.achievement-year-group h3::after {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  left: .7rem;
+  width: calc(var(--indent) - 1.15rem);
+  border-top: 1px solid var(--branch);
 }
 
 .achievement-list {
-  display: grid;
-  gap: .45rem;
+  margin: 0 0 0 .4rem;
 }
 
 .achievement-row {
-  min-height: 2.45rem;
+  position: relative;
   display: grid;
-  grid-template-columns: 3.6rem minmax(0, 1fr);
+  grid-template-columns: 2.4rem minmax(0, 1fr);
   align-items: center;
-  gap: .7rem;
-  padding: .45rem .6rem;
-  border: 1px solid rgba(255, 255, 255, .04);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, .035);
+  gap: .75rem;
+  padding: .65rem 0 .65rem calc(var(--indent) + .85rem);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
-.achievement-row span:last-child {
-  color: #cfd3dc;
-  line-height: 1.4;
-  font-size: .75rem;
+/* Each elbow meets the center of its placement marker. */
+.achievement-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--indent);
+  height: 50%;
+  border-left: 1px solid var(--branch);
+  border-bottom: 1px solid var(--branch);
+  border-radius: 0 0 0 .75rem;
+}
+
+.achievement-row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--branch);
 }
 
 .place {
-  width: 3.15rem;
-  min-height: 1.45rem;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  color: #111318;
-  font-size: .75rem;
-  font-weight: 850;
+  font: 600 .9rem/1.4 ui-monospace, monospace;
+  color: var(--muted);
+  text-align: left;
 }
 
-.place.first {
-  background: #f3c969;
+.place::before {
+  content: "";
+  position: absolute;
+  left: var(--indent);
+  top: 50%;
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
 }
 
-.place.second {
-  background: #c9d1dc;
-}
-
-.place.third {
-  background: #d6a26d;
-}
-
-.place.other {
-  color: #d9dce3;
-  background: #3a3d45;
-}
-
-:root[data-theme="light"] .achievement-year-group {
-  background: #fff;
-}
-
-:root[data-theme="light"] .achievement-year-group h2,
-:root[data-theme="light"] .achievement-row span:last-child {
-  color: #29303a;
-}
-
-:root[data-theme="light"] .achievement-row {
-  border-color: rgba(45, 99, 200, .08);
-  background: rgba(45, 99, 200, .04);
-}
+.place.first { color: var(--gold); }
+.place.second { color: var(--silver); }
+.place.third { color: var(--bronze); }
 
 .memories-section {
   margin-top: 1.6rem;
@@ -1369,7 +1395,6 @@ a {
 :root[data-theme="light"] .article-body h2,
 :root[data-theme="light"] .article-body h3,
 :root[data-theme="light"] .about-kicker,
-:root[data-theme="light"] .achievement-year-group h2,
 :root[data-theme="light"] .achievement-row span:last-child {
   color: var(--text);
 }
@@ -1382,7 +1407,6 @@ a {
 :root[data-theme="light"] .topic-row,
 :root[data-theme="light"] .about-box,
 :root[data-theme="light"] .contact-grid a,
-:root[data-theme="light"] .achievement-year-group,
 :root[data-theme="light"] .memory-post {
   background: #ffffff;
   border-color: #dfe5ee;
@@ -1778,16 +1802,6 @@ body, :root[data-theme="light"] body {
 .page-title {
   font-size: 1.65rem;
   letter-spacing: -.04em;
-}
-
-.achievement-year-group h3 {
-  font-size: 1rem;
-  margin: .7rem 0;
-  color: var(--muted);
-}
-
-.achievement-row {
-  overflow-wrap: anywhere;
 }
 
 .article-body img {
