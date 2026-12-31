@@ -1,0 +1,137 @@
+@property --intro-percent {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.intro {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .show-intro {
+    overflow: hidden;
+  }
+
+  .show-intro .intro {
+    --beat: 1.2s;
+    --countdown: calc(3 * var(--beat));
+    --intro-gold: #e7b780;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    background: #050505;
+    color: #f7f8f7;
+    animation: intro-reveal .72s cubic-bezier(.76, 0, .24, 1) calc(var(--countdown) + .6s) both;
+  }
+
+  .intro-progress {
+    position: absolute;
+    inset: clamp(1rem, 1.4vw, 2rem) clamp(1rem, 1.4vw, 2rem) auto;
+    display: flex;
+    align-items: center;
+    gap: clamp(.7rem, 2.4vw, 3rem);
+    animation: intro-progress var(--countdown) linear both;
+  }
+
+  .intro-meter {
+    flex: 1;
+    height: clamp(1.2rem, 2.8vw, 3.5rem);
+    background: #2b2117;
+    mask: repeating-linear-gradient(to right, black 0 78%, transparent 78% 100%);
+    mask-size: clamp(7px, .94vw, 20px) 100%;
+  }
+
+  .intro-meter::before {
+    content: "";
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(to right, transparent 25%, var(--intro-gold) 45% 58%, transparent 65%);
+    background-size: 200% 100%;
+    animation: intro-sweep var(--countdown) linear both;
+  }
+
+  .intro-progress span {
+    width: 4ch;
+    text-align: right;
+    font: 600 .85rem/1 ui-monospace, monospace;
+    counter-reset: progress var(--intro-percent);
+  }
+
+  .intro-progress span::after {
+    content: counter(progress) "%";
+  }
+
+  @keyframes intro-progress {
+    to { --intro-percent: 100; }
+  }
+
+  @keyframes intro-sweep {
+    from { background-position: 100% 0; }
+    91% { background-position: 40% 0; }
+    to { background-position: 0 0; }
+  }
+
+  .intro-count, .intro-name {
+    grid-area: 1 / 1;
+    overflow: hidden;
+    line-height: 1.2;
+  }
+
+  .intro-count {
+    display: grid;
+    font-size: clamp(4rem, 12vw, 8rem);
+    font-weight: 850;
+    line-height: 1.7;
+    padding-inline: .2em;
+  }
+
+  .intro-count span {
+    grid-area: 1 / 1;
+    text-align: center;
+    animation: intro-word var(--beat) cubic-bezier(.72, 0, .26, 1) both;
+  }
+
+  .intro-count [lang="ko"] {
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  }
+
+  .intro-count [lang="ar"] {
+    font-family: "Geeza Pro", "Noto Naskh Arabic", "Arial", sans-serif;
+    animation-delay: var(--beat);
+  }
+
+  .intro-count [lang="en"] {
+    letter-spacing: -.045em;
+    animation-delay: calc(2 * var(--beat));
+  }
+
+  .intro-name {
+    color: var(--intro-gold);
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 850;
+    letter-spacing: -.045em;
+    padding-inline: .06em;
+    animation: intro-brand 1.25s cubic-bezier(.72, 0, .26, 1) var(--countdown) both;
+  }
+
+  @keyframes intro-word {
+    0% { transform: translateY(110%); }
+    14%, 86% { transform: translateY(0); }
+    100% { transform: translateY(-110%); }
+  }
+
+  @keyframes intro-brand {
+    from { clip-path: inset(100% 0 0); transform: translateY(.5em); }
+    30%, 48% { clip-path: inset(0); transform: translateY(0); }
+    to { clip-path: inset(0); transform: translateY(-65vh); }
+  }
+
+  @keyframes intro-reveal {
+    from { clip-path: inset(0); }
+    to { clip-path: inset(0 0 100%); }
+  }
+}
