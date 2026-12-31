@@ -44,6 +44,7 @@ async function currentPlayback(get) {
   const remaining = song.duration_ms - playback.progress_ms
   if (Number.isFinite(remaining) && remaining > 0) {
     current.track = track(song)
+    current.duration = song.duration_ms
     current.endsAt = new Date(checkedAt.getTime() + remaining).toISOString()
   }
   return current

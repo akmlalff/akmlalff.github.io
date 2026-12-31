@@ -44,23 +44,90 @@ function renderListening(id, items, emptyMessage = 'No listening data yet.') {
   })
 }
 
-function renderPlayback(current) {
-  const status = document.getElementById('playback-check')
-  if (!current?.checkedAt) {
-    renderListening('current', [], 'Playback status unavailable.')
-    return
+// Set the hosted endpoint after the worker is deployed.
+const liveEndpoint = ''
+const element = id => document.getElementById(id)
+let recent = []
+let current = null
+let selected = 0
+let progressTimer
+let refreshTimer
+
+function clock(ms) {
+  const seconds = Math.floor(ms / 1000)
+  return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
+}
+
+function showTrack() {
+  clearInterval(progressTimer)
+  const playing = !selected && current?.track && Date.now() < Date.parse(current.endsAt)
+  const song = selected ? recent[selected - 1] : playing ? current.track : null
+  const title = element('song-title')
+  const play = element('play')
+  const status = element('playback-check')
+  const idle = current?.track ? 'Waiting for the next Spotify check' : 'Nothing playing'
+  title.textContent = song?.name || (current ? idle : 'Playback unavailable')
+  element('song-artist').textContent = song?.artist || ''
+  for (const link of [title, play]) {
+    if (/^https:\/\/open\.spotify\.com\/track\/[A-Za-z0-9]{22}$/.test(song?.url)) {
+      link.href = song.url
+    } else {
+      link.removeAttribute('href')
+    }
   }
-  const checked = new Date(current.checkedAt)
-  status.textContent = 'Last checked ' + checked.toLocaleString(undefined, {
-    month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'
-  })
-  const remaining = Date.parse(current.endsAt) - Date.now()
-  if (current.track && remaining > 0) {
-    renderListening('current', [current.track])
-    setTimeout(() => renderListening('current', [], 'Waiting for the next Spotify check.'), remaining)
-  } else {
-    renderListening('current', [], current.track ? 'Waiting for the next Spotify check.' : 'Nothing playing at the last check.')
+  play.setAttribute('aria-disabled', String(!play.hasAttribute('href')))
+  element('previous').disabled = selected >= recent.length
+  element('next').disabled = selected === 0
+  status.textContent = selected ? 'Recent track · ' + selected + ' of ' + recent.length :
+    liveEndpoint ? 'Spotify · Updates every 5 seconds' : 'Spotify · Checked hourly'
+  const bar = document.querySelector('.player-progress')
+  const times = document.querySelector('.player-times')
+  bar.hidden = times.hidden = !playing || !current.duration
+  if (!playing) return
+
+  const end = Date.parse(current.endsAt)
+  function tick() {
+    const remaining = end - Date.now()
+    if (remaining <= 0) {
+      showTrack()
+      return
+    }
+    if (!current.duration) return
+    const position = Math.max(0, current.duration - remaining)
+    bar.style.setProperty('--progress', position / current.duration * 100 + '%')
+    element('elapsed').textContent = clock(position)
+    element('duration').textContent = clock(current.duration)
   }
+  progressTimer = setInterval(tick, 1000)
+  tick()
+}
+
+element('previous').onclick = () => { selected++; showTrack() }
+element('next').onclick = () => { selected--; showTrack() }
+
+let checking = false
+async function checkLive() {
+  clearTimeout(refreshTimer)
+  if (document.hidden || checking) return
+  checking = true
+  try {
+    const response = await fetch(liveEndpoint, { cache: 'no-store', signal: AbortSignal.timeout(8000) })
+    if (!response.ok) throw new Error('Unavailable')
+    const data = await response.json()
+    const previous = current?.track?.url
+    current = data.playing ? {
+      track: data,
+      duration: data.duration,
+      endsAt: new Date(data.checkedAt + data.duration - data.progress).toISOString()
+    } : {}
+    if (previous !== current.track?.url) selected = 0
+    if (!selected) showTrack()
+  } catch {
+    current = null
+    if (!selected) showTrack()
+  }
+  checking = false
+  refreshTimer = setTimeout(checkLive, 5000)
 }
 
 async function loadListening() {
@@ -69,11 +136,16 @@ async function loadListening() {
     if (!response.ok) throw new Error('Unavailable')
     const data = await response.json()
     lists.forEach(id => renderListening(id, data[id]))
-    renderPlayback(data.current)
+    recent = data.recent
+    if (!liveEndpoint) current = data.current
   } catch {
     lists.forEach(id => renderListening(id, [], 'Listening data is temporarily unavailable.'))
-    renderPlayback(null)
   }
+  showTrack()
 }
 
 loadListening()
+if (liveEndpoint) {
+  checkLive()
+  document.addEventListener('visibilitychange', checkLive)
+}

@@ -41,16 +41,99 @@
       .listening-list time { text-align: right; }
       #recent li { grid-template-columns: minmax(0, 1fr) auto; }
       .listening-list .empty { display: block; }
-      .now-playing {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: .5rem;
-        margin-bottom: 1rem;
+      .player {
+        background: #eaf3ef;
+        color: #101211;
+        border-radius: 1rem;
+        padding: clamp(1.2rem, 4vw, 3.2rem);
+        text-align: center;
       }
-      .now-playing h2 { margin: 0; }
-      #current li { grid-template-columns: minmax(0, 1fr); }
+      .player-header, .player-controls, .player-times {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .player-header { gap: 1rem; }
+      .player-header h2 {
+        font-size: clamp(1.1rem, 2vw, 1.5rem);
+        margin: 0;
+        letter-spacing: -.04em;
+      }
+      .player-header a, .player button, .player-play {
+        display: grid;
+        place-items: center;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        color: inherit;
+        font: inherit;
+        font-size: 1.6rem;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+      .player button:disabled { opacity: .3; cursor: default; }
+      .player a:hover, .player button:enabled:hover { color: #25634d; }
+      .player-song {
+        min-height: 6.5rem;
+        display: grid;
+        align-content: center;
+        gap: .4rem;
+        overflow-wrap: anywhere;
+        margin-block: 1rem;
+      }
+      .player-song a {
+        font-size: clamp(1.5rem, 4vw, 2.65rem);
+        font-weight: 700;
+        letter-spacing: -.045em;
+        line-height: 1.12;
+      }
+      .player-song small, .player-times, #playback-check { color: #47534e; }
+      .player-progress {
+        position: relative;
+        height: .55rem;
+        border-radius: 1rem;
+        background: #b3beb9;
+        margin: 1.1rem .45rem .7rem;
+      }
+      .player-progress span {
+        position: absolute;
+        inset: 0 auto 0 0;
+        border-radius: inherit;
+        background: #101211;
+        width: var(--progress, 0%);
+      }
+      .player-progress span::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translate(50%, -50%);
+        width: 1.15rem;
+        height: 1.15rem;
+        border-radius: 50%;
+        background: #101211;
+      }
+      .player-times { font-size: .8rem; font-variant-numeric: tabular-nums; }
+      .player-controls { max-width: 24rem; margin: 1.6rem auto 1rem; }
+      .player-play {
+        background: #101211;
+        color: #eaf3ef;
+        width: clamp(4.3rem, 8vw, 6rem);
+        aspect-ratio: 1;
+        border-radius: 50%;
+      }
+      .player-play::before {
+        content: "";
+        width: 36%;
+        height: 40%;
+        margin-left: 7%;
+        background: currentColor;
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+      }
+      .player .player-play:hover { color: #fff; background: #25634d; }
+      .player-play[aria-disabled="true"] { opacity: .35; cursor: default; }
+      .player [hidden] { display: none; }
+      .player :focus-visible { outline-color: #25634d; }
       @media (max-width: 600px) {
         .top-albums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
@@ -98,11 +181,25 @@
             </div>
           </section>
           <section class="music-section">
-            <div class="now-playing">
-              <h2 class="page-title">Now playing</h2>
-              <small class="muted" id="playback-check">Updated hourly</small>
+            <div class="player" id="current">
+              <div class="player-header">
+                <a href="#recent" aria-label="Recent tracks" title="Recent tracks">☰</a>
+                <h2 class="page-title">Now playing</h2>
+                <a href="https://open.spotify.com/user/22ixrbtx4wsrufvosaf2gf3ty" aria-label="Spotify profile" title="Spotify profile">↗</a>
+              </div>
+              <div class="player-song" aria-live="polite">
+                <a id="song-title">Checking Spotify…</a>
+                <small id="song-artist"></small>
+              </div>
+              <div class="player-progress" aria-hidden="true"><span></span></div>
+              <div class="player-times"><span id="elapsed">–:––</span><span id="duration">–:––</span></div>
+              <div class="player-controls">
+                <button id="previous" type="button" aria-label="Previous track" title="Previous track" disabled>◀◀</button>
+                <a class="player-play" id="play" aria-label="Open track in Spotify" title="Open track in Spotify" aria-disabled="true"></a>
+                <button id="next" type="button" aria-label="Next track" title="Next track" disabled>▶▶</button>
+              </div>
+              <small id="playback-check"></small>
             </div>
-            <ul id="current" class="listening-list" aria-live="polite"></ul>
           </section>
           <section class="music-section">
             <h2 class="page-title">Playlists</h2>
@@ -132,6 +229,6 @@
     </main>
     <script src="../posts-data.js?v=4kamai-1"></script>
     <script src="../script.js?v=4kamai-1"></script>
-    <script src="./listening.js?v=now-playing"></script>
+    <script src="./listening.js?v=player"></script>
   </body>
 </html>
