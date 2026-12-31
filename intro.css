@@ -110,7 +110,7 @@
   }
 
   .intro-name {
-    color: var(--green);
+    color: #e7b780;
     font-size: clamp(3rem, 10vw, 6rem);
     font-weight: 850;
     letter-spacing: -.045em;
