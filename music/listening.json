@@ -1,1 +1,158 @@
-{"recent":[],"artists":[],"tracks":[]}
+{
+  "recent": [
+    {
+      "name": "Love Shine",
+      "url": "https://open.spotify.com/track/467zSU1hr4OF3Zq5zVX3Dt",
+      "artist": "LEEHEESANG",
+      "played": "2026-12-31T21:31:58.800Z"
+    },
+    {
+      "name": "yours",
+      "url": "https://open.spotify.com/track/7JQH2lBMZ10ztDnpoeq6Ki",
+      "artist": "데이먼스 이어 Damons year",
+      "played": "2026-12-31T21:27:21.584Z"
+    },
+    {
+      "name": "Untitled_07",
+      "url": "https://open.spotify.com/track/1bSAspotm9OlsNwtqW3g0v",
+      "artist": "데이먼스 이어 Damons year",
+      "played": "2026-12-31T21:24:35.885Z"
+    },
+    {
+      "name": "14:30",
+      "url": "https://open.spotify.com/track/2dQ4DGm659qYqQv1yy8XPu",
+      "artist": "데이먼스 이어 Damons year",
+      "played": "2026-12-31T21:22:14.549Z"
+    },
+    {
+      "name": "tolerate it",
+      "url": "https://open.spotify.com/track/0PurA4JVJ8YQgSVopY8fn6",
+      "artist": "Taylor Swift",
+      "played": "2026-12-31T21:03:23.854Z"
+    },
+    {
+      "name": "All Too Well (10 Minute Version) (Taylor's Version) (From The Vault)",
+      "url": "https://open.spotify.com/track/5enxwA8aAbwZbf5qCHORXi",
+      "artist": "Taylor Swift",
+      "played": "2026-12-31T18:35:27.446Z"
+    },
+    {
+      "name": "purple",
+      "url": "https://open.spotify.com/track/4XYCWx98N3h7Y4FtDFmpd5",
+      "artist": "Olivia Rodrigo",
+      "played": "2026-12-31T18:35:18.703Z"
+    },
+    {
+      "name": "Reflections",
+      "url": "https://open.spotify.com/track/2xql0pid3EUwW38AsywxhV",
+      "artist": "The Neighbourhood",
+      "played": "2026-12-31T15:53:57.891Z"
+    },
+    {
+      "name": "All I Want - From \"High School Musical: The Musical: The Series\"",
+      "url": "https://open.spotify.com/track/4Yxc55NX3tAXC2mHRAhtcW",
+      "artist": "Olivia Rodrigo, Disney",
+      "played": "2026-12-31T15:50:37.660Z"
+    },
+    {
+      "name": "Paths",
+      "url": "https://open.spotify.com/track/71dNE5qakgHQvGzVPGHGyJ",
+      "artist": "NIKI",
+      "played": "2026-12-31T15:47:39.860Z"
+    }
+  ],
+  "artists": [
+    {
+      "name": "NIKI",
+      "url": "https://open.spotify.com/artist/2kxP07DLgs4xlWz8YHlvfh"
+    },
+    {
+      "name": "Men I Trust",
+      "url": "https://open.spotify.com/artist/3zmfs9cQwzJl575W1ZYXeT"
+    },
+    {
+      "name": "Taylor Swift",
+      "url": "https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02"
+    },
+    {
+      "name": "The 1975",
+      "url": "https://open.spotify.com/artist/3mIj9lX2MWuHmhNCA7LSCW"
+    },
+    {
+      "name": "LANY",
+      "url": "https://open.spotify.com/artist/49tQo2QULno7gxHutgccqF"
+    },
+    {
+      "name": "Ethel Cain",
+      "url": "https://open.spotify.com/artist/0avMDS4HyoCEP6RqZJWpY2"
+    },
+    {
+      "name": "Lizzy McAlpine",
+      "url": "https://open.spotify.com/artist/1GmsPCcpKgF9OhlNXjOsbS"
+    },
+    {
+      "name": "Ariana Grande",
+      "url": "https://open.spotify.com/artist/66CXWjxzNUsdJxJ2JdwvnR"
+    },
+    {
+      "name": "beabadoobee",
+      "url": "https://open.spotify.com/artist/35l9BRT7MXmM8bv2WDQiyB"
+    },
+    {
+      "name": "Daniel Caesar",
+      "url": "https://open.spotify.com/artist/20wkVLutqVOYrc0kxFs7rA"
+    }
+  ],
+  "tracks": [
+    {
+      "name": "purple",
+      "url": "https://open.spotify.com/track/5Ndn1irZG8l6xpcLMGeNvc",
+      "artist": "Olivia Rodrigo"
+    },
+    {
+      "name": "tolerate it",
+      "url": "https://open.spotify.com/track/0PurA4JVJ8YQgSVopY8fn6",
+      "artist": "Taylor Swift"
+    },
+    {
+      "name": "All I Need To Hear",
+      "url": "https://open.spotify.com/track/5WdMBJD7V5CVBTBdE2at2D",
+      "artist": "The 1975"
+    },
+    {
+      "name": "My Cherie Amour",
+      "url": "https://open.spotify.com/track/5ZoDwIP1ntHwciLjydJ8X2",
+      "artist": "Stevie Wonder"
+    },
+    {
+      "name": "(what i wish just one person would say to me)",
+      "url": "https://open.spotify.com/track/68BpjQ7Vc8uUHvUKMcLLHe",
+      "artist": "LANY"
+    },
+    {
+      "name": "Love Options",
+      "url": "https://open.spotify.com/track/4Yh1rgdO90o68xTTBDJZNu",
+      "artist": "BESTie"
+    },
+    {
+      "name": "A House In Nebraska",
+      "url": "https://open.spotify.com/track/6UxAKocZd98MRn0u5obryV",
+      "artist": "Ethel Cain"
+    },
+    {
+      "name": "One Last Time",
+      "url": "https://open.spotify.com/track/7xoUc6faLbCqZO6fQEYprd",
+      "artist": "Ariana Grande"
+    },
+    {
+      "name": "Backburner",
+      "url": "https://open.spotify.com/track/4x2PkqSLtuwv53hLqq4GiY",
+      "artist": "NIKI"
+    },
+    {
+      "name": "Show Me How (Album V)",
+      "url": "https://open.spotify.com/track/6A46jG17UumVQLqodsFxuV",
+      "artist": "Men I Trust"
+    }
+  ]
+}
