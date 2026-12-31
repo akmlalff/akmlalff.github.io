@@ -13,9 +13,9 @@
     z-index: 1000;
     display: grid;
     place-items: center;
-    background: #f04a39;
-    color: #fff5df;
-    animation: intro-reveal .52s cubic-bezier(.76, 0, .24, 1) 1.85s both;
+    background: var(--bg);
+    color: var(--text);
+    animation: intro-reveal .52s cubic-bezier(.76, 0, .24, 1) 4.95s both;
   }
 
   .intro-count, .intro-name {
@@ -26,45 +26,44 @@
 
   .intro-count {
     display: grid;
-    font: 900 clamp(4rem, 12vw, 8rem)/1.2 "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-    letter-spacing: -.08em;
-    padding-inline: .12em;
+    font-size: clamp(4rem, 12vw, 8rem);
+    font-weight: 850;
+    line-height: 1.7;
+    padding-inline: .2em;
   }
 
   .intro-count span {
     grid-area: 1 / 1;
-    display: flex;
-    gap: .09em;
-    justify-content: center;
-    transform: scaleX(.79);
+    text-align: center;
+    animation: intro-word 1.5s cubic-bezier(.72, 0, .26, 1) both;
   }
 
-  .intro-count b {
-    font-weight: inherit;
-    animation: intro-word .52s cubic-bezier(.72, 0, .26, 1) both;
+  .intro-count [lang="ko"] {
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   }
 
-  .intro-count span:nth-child(2) b { animation-delay: .48s; }
-  .intro-count span:nth-child(3) b { animation-delay: .96s; }
+  .intro-count [lang="ar"] {
+    font-family: "Geeza Pro", "Noto Naskh Arabic", "Arial", sans-serif;
+    animation-delay: 1.5s;
+  }
 
-  .intro-count b:nth-child(2) {
-    animation-delay: .045s;
-    color: transparent;
-    -webkit-text-stroke: .018em #fff5df;
+  .intro-count [lang="en"] {
+    letter-spacing: -.045em;
+    animation-delay: 3s;
   }
 
   .intro-name {
-    color: #1b1717;
+    color: var(--accent);
     font-size: clamp(3rem, 10vw, 6rem);
     font-weight: 850;
     letter-spacing: -.045em;
     padding-inline: .06em;
-    animation: intro-brand .36s cubic-bezier(.72, 0, .26, 1) 1.44s both;
+    animation: intro-brand .36s cubic-bezier(.72, 0, .26, 1) 4.5s both;
   }
 
   @keyframes intro-word {
     0% { transform: translateY(110%); }
-    30%, 72% { transform: translateY(0); }
+    14%, 86% { transform: translateY(0); }
     100% { transform: translateY(-110%); }
   }
 
