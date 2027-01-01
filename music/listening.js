@@ -44,11 +44,10 @@ function renderListening(id, items, emptyMessage = 'No listening data yet.') {
   })
 }
 
-// Set the hosted endpoint after the worker is deployed.
-const liveEndpoint = ''
+const liveEndpoint = 'https://4kamai-now-playing.akmalaliff.workers.dev/now-playing'
 const element = id => document.getElementById(id)
 let recent = []
-let current = null
+let current
 let selected = 0
 let progressTimer
 let refreshTimer
@@ -66,8 +65,10 @@ function showTrack() {
   const play = element('play')
   const status = element('playback-check')
   const idle = current?.track ? 'Waiting for the next Spotify check' : 'Nothing playing'
-  title.textContent = song?.name || (current ? idle : 'Playback unavailable')
-  element('song-artist').textContent = song?.artist || ''
+  const name = song?.name || (current === undefined ? 'Checking Spotify…' : current ? idle : 'Playback unavailable')
+  if (title.textContent !== name) title.textContent = name
+  const artist = element('song-artist')
+  if (artist.textContent !== (song?.artist || '')) artist.textContent = song?.artist || ''
   for (const link of [title, play]) {
     if (/^https:\/\/open\.spotify\.com\/track\/[A-Za-z0-9]{22}$/.test(song?.url)) {
       link.href = song.url
@@ -79,7 +80,7 @@ function showTrack() {
   element('previous').disabled = selected >= recent.length
   element('next').disabled = selected === 0
   status.textContent = selected ? 'Recent track · ' + selected + ' of ' + recent.length :
-    liveEndpoint ? 'Spotify · Updates every 5 seconds' : 'Spotify · Checked hourly'
+    'Spotify · Updates every 5 seconds'
   const bar = document.querySelector('.player-progress')
   const times = document.querySelector('.player-times')
   bar.hidden = times.hidden = !playing || !current.duration
@@ -137,7 +138,6 @@ async function loadListening() {
     const data = await response.json()
     lists.forEach(id => renderListening(id, data[id]))
     recent = data.recent
-    if (!liveEndpoint) current = data.current
   } catch {
     lists.forEach(id => renderListening(id, [], 'Listening data is temporarily unavailable.'))
   }
@@ -145,7 +145,5 @@ async function loadListening() {
 }
 
 loadListening()
-if (liveEndpoint) {
-  checkLive()
-  document.addEventListener('visibilitychange', checkLive)
-}
+checkLive()
+document.addEventListener('visibilitychange', checkLive)
