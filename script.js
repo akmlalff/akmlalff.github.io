@@ -92,74 +92,83 @@ function sortedEventEntries(eventGroups) {
     });
 }
 
-function renderPostLinks(entries) {
-  return [...entries].sort(byDate)
-    .map(post => `<a href="${rootPrefix}${escapeText(post.url)}"><span>${escapeText(post.title)}</span></a>`)
-    .join("");
-}
-
-function renderEventDropdown(event, topics) {
-  return `
-    <details class="category-dropdown event-dropdown">
-      <summary class="group-row event-row">
-        <span class="folder">▱</span>
-        <strong>${escapeText(event)}</strong>
-        <span class="chevron">⌄</span>
-      </summary>
-      <div class="topic-list">
-        ${Object.entries(topics).sort(([a], [b]) => a.localeCompare(b)).map(([topic, entries]) => `
-          <details class="topic-dropdown">
-            <summary class="topic-row">
-              <span>▸</span>
-              <strong>${escapeText(topic)}</strong>
-            </summary>
-            <div class="compact-list nested-list">
-              ${renderPostLinks(entries)}
-            </div>
-          </details>
-        `).join("")}
-      </div>
-    </details>
-  `;
-}
-
 function renderGroups() {
   const target = document.querySelector("#groupList");
-  if (!target) return;
+  const nav = document.querySelector(".archive-events");
+  const picker = document.querySelector("#eventPicker");
+  const search = document.querySelector("#archiveSearch");
+  const heading = document.querySelector("#archive-heading");
+  const malware = posts.filter(post => post.category === "Malware Analysis");
+  const events = sortedEventEntries(groupByEvent(posts.filter(post => post.category === "CTF")));
+  const groups = new Map(events);
+  const labels = ["All writeups", "Malware Analysis", "CTF Writeups", ...groups.keys()];
 
-  const malwarePosts = posts.filter(post => post.category === "Malware Analysis");
-  const ctfPosts = posts.filter(post => post.category === "CTF");
-  const ctfGroups = groupByEvent(ctfPosts);
+  function select(label) {
+    picker.value = label;
+    search.value = "";
+    render();
+    if (search.getBoundingClientRect().top < 0) {
+      search.scrollIntoView({ block: "start" });
+    }
+  }
 
-  const malwareSection = malwarePosts.length ? `
-    <details class="category-dropdown event-dropdown" open>
-      <summary class="group-row event-row">
-        <span class="folder">▱</span>
-        <strong>Malware Analysis</strong>
-        <span class="chevron">⌄</span>
-      </summary>
-      <div class="topic-list">
-        <div class="compact-list nested-list direct-list">
-          ${malwarePosts.sort(byDate).map(post => `<a href="${rootPrefix}${escapeText(post.url)}"><span>${escapeText(post.tags[1] || post.title)}</span></a>`).join("")}
-        </div>
-      </div>
-    </details>
-  ` : "";
+  for (const label of labels) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    if (groups.has(label)) button.className = "event-name";
+    button.onclick = () => select(label);
+    nav.append(button);
+    picker.add(new Option(label, label));
+  }
 
-  const ctfSection = ctfPosts.length ? `
-    <details class="category-dropdown event-dropdown" open>
-      <summary class="group-row event-row">
-        <span class="folder">▱</span>
-        <strong>CTF Writeups</strong>
-        <span class="chevron">⌄</span>
-      </summary>
-      <div class="topic-list">
-        ${sortedEventEntries(ctfGroups).map(([event, topics]) => renderEventDropdown(event, topics)).join("")}
-      </div>
-    </details>
-  ` : "";
+  function render() {
+    const label = picker.value;
+    const query = search.value.trim().toLowerCase();
+    heading.textContent = label;
+    for (const button of nav.children) {
+      button.setAttribute("aria-pressed", button.textContent === label);
+    }
 
-  target.innerHTML = malwareSection + ctfSection;
+    const sections = [];
+    if (label === "All writeups" || label === "Malware Analysis") {
+      sections.push(["Malware Analysis", malware]);
+    }
+    for (const [event, topics] of events) {
+      if (groups.has(label) && label === event) {
+        sections.push(...Object.entries(topics).sort(([a], [b]) => a.localeCompare(b)));
+      } else if (label === "All writeups" || label === "CTF Writeups") {
+        sections.push([event, Object.values(topics).flat()]);
+      }
+    }
+
+    target.replaceChildren();
+    for (const [name, entries] of sections) {
+      const matches = entries.filter(post =>
+        [post.title, post.category, ...post.tags].join(" ").toLowerCase().includes(query)
+      );
+      if (!matches.length) continue;
+      const section = document.createElement("section");
+      const title = document.createElement("h3");
+      title.textContent = name;
+      if (name !== label && name !== "Writeup" && !(matches.length === 1 && matches[0].title === name)) {
+        section.append(title);
+      }
+      for (const post of matches.sort(byDate)) {
+        const link = document.createElement("a");
+        link.href = rootPrefix + post.url;
+        link.textContent = post.category === "Malware Analysis" ? post.tags[1] || post.title : post.title;
+        if (title.parentNode && post.title.startsWith(name + ": ")) link.textContent = post.title.slice(name.length + 2);
+        section.append(link);
+      }
+      target.append(section);
+    }
+    if (!target.childElementCount) target.textContent = "No matching writeups.";
+  }
+
+  picker.onchange = () => select(picker.value);
+  search.oninput = render;
+  render();
 }
 
 function wireSearch() {

@@ -4,23 +4,35 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Categories | 4kamai</title>
-    <link rel="stylesheet" href="../styles.css?v=4kamai-1">
+    <link rel="stylesheet" href="../styles.css?v=archive">
   </head>
   <body>
     <aside class="sidebar">
       <a class="brand" href="../index.html?via=home" aria-label="Home"><img class="avatar" src="../assets/avatar.jpg" alt=""><span class="site-title">4kamai</span></a>
-      <nav class="nav" aria-label="Primary navigation"><a class="nav-link" href="../index.html?via=home">Home</a><a class="nav-link active" href="index.html?via=home">Categories</a><a class="nav-link" href="/music/">Music</a><a class="nav-link" href="/movies/">Movies</a><a class="nav-link" href="/books/">Books</a><a class="nav-link" href="../about/index.html">About</a></nav>
+      <nav class="nav" aria-label="Primary navigation"><a class="nav-link" href="../index.html?via=home">Home</a><a class="nav-link active" href="index.html">Categories</a><a class="nav-link" href="/music/">Music</a><a class="nav-link" href="/movies/">Movies</a><a class="nav-link" href="/books/">Books</a><a class="nav-link" href="../about/index.html">About</a></nav>
       <div class="socials" aria-label="Social links"><button class="theme-toggle" type="button" aria-label="Toggle light mode">◐</button><a href="https://github.com/akmlalff" aria-label="GitHub"><img class="social-icon" src="../assets/icons/github.svg" alt=""></a><a href="https://www.linkedin.com/in/akmalaliff" aria-label="LinkedIn"><img class="social-icon" src="../assets/icons/linkedin.svg" alt=""></a><a href="mailto:akmalaliff@gmail.com" aria-label="Email"><img class="social-icon" src="../assets/icons/email.svg" alt=""></a><a href="https://open.spotify.com/user/22ixrbtx4wsrufvosaf2gf3ty?si=6948217fbb694f00" aria-label="Spotify"><img class="social-icon" src="../assets/icons/spotify.svg" alt=""></a></div>
     </aside>
     <main class="shell">
-      <header class="topbar"><h1 class="section-title">Categories</h1><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search..."></label></header>
-      <div class="layout">
-        <section class="content">
-          <div id="groupList" class="group-list"></div>
+      <header class="archive-banner">
+        <h1 class="section-title">Categories</h1>
+      </header>
+      <div class="archive">
+        <nav class="archive-events" aria-label="Browse by event"></nav>
+        <label class="archive-picker">
+          <span>Browse by event</span>
+          <select id="eventPicker"></select>
+        </label>
+        <section class="archive-results" aria-labelledby="archive-heading">
+          <label class="search">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="archiveSearch" placeholder="Search writeups, events or topics" aria-label="Search writeups, events or topics" autocomplete="off">
+          </label>
+          <h2 id="archive-heading"></h2>
+          <div id="groupList" aria-live="polite"></div>
         </section>
       </div>
     </main>
     <script src="../posts-data.js?v=4kamai-1"></script>
-    <script src="../script.js?v=4kamai-1"></script>
+    <script src="../script.js?v=archive"></script>
   </body>
 </html>
