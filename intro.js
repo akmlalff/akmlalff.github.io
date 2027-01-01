@@ -7,6 +7,7 @@
   const fromHomeLink = url.searchParams.get('via') === 'home'
   if (fromHomeLink) {
     url.searchParams.delete('via')
+    if (url.searchParams.get('v') === 'cabin') url.searchParams.delete('v')
     history.replaceState(history.state, '', url)
   }
   const fromSite = document.referrer && new URL(document.referrer).origin === location.origin
