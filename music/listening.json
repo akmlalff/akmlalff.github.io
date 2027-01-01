@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "name": "Across the universe",
+      "url": "https://open.spotify.com/track/1GKBErugdKLIwdqgNj9Kqt",
+      "artist": "Yerin Baek",
+      "played": "2026-12-31T23:39:52.488Z"
+    },
+    {
       "name": "Love Shine",
       "url": "https://open.spotify.com/track/467zSU1hr4OF3Zq5zVX3Dt",
       "artist": "LEEHEESANG",
@@ -53,12 +59,6 @@
       "url": "https://open.spotify.com/track/4Yxc55NX3tAXC2mHRAhtcW",
       "artist": "Olivia Rodrigo, Disney",
       "played": "2026-12-31T15:50:37.660Z"
-    },
-    {
-      "name": "Paths",
-      "url": "https://open.spotify.com/track/71dNE5qakgHQvGzVPGHGyJ",
-      "artist": "NIKI",
-      "played": "2026-12-31T15:47:39.860Z"
     }
   ],
   "artists": [
@@ -156,12 +156,6 @@
     }
   ],
   "current": {
-    "checkedAt": "2026-12-31T23:35:35.972Z",
-    "track": {
-      "name": "1:05",
-      "url": "https://open.spotify.com/track/4bjNOhOMvqFPflwHIaS7Fw",
-      "artist": "The Black Skirts"
-    },
-    "endsAt": "2026-12-31T23:39:29.657Z"
+    "checkedAt": "2027-01-01T03:46:47.209Z"
   }
 }
