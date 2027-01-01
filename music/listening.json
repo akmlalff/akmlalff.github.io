@@ -1,6 +1,48 @@
 {
   "recent": [
     {
+      "name": "in the middle",
+      "url": "https://open.spotify.com/track/3w38LjrnwwmRBNaaVjn5Ls",
+      "artist": "Yerin Baek",
+      "played": "2027-01-01T05:45:17.561Z"
+    },
+    {
+      "name": "Rest",
+      "url": "https://open.spotify.com/track/0NnQTCaZnKrOK1lojv5qYI",
+      "artist": "Yerin Baek",
+      "played": "2027-01-01T05:41:56.473Z"
+    },
+    {
+      "name": "(They Long To Be) Close To You",
+      "url": "https://open.spotify.com/track/2ufbSqJHgI1JBo3LzUB6uM",
+      "artist": "Yerin Baek",
+      "played": "2027-01-01T05:38:27.452Z"
+    },
+    {
+      "name": "Limit",
+      "url": "https://open.spotify.com/track/4yGvBlIf13xs3uhdrFldCh",
+      "artist": "Yerin Baek",
+      "played": "2027-01-01T05:34:32.306Z"
+    },
+    {
+      "name": "0310",
+      "url": "https://open.spotify.com/track/2rXabO62OjjZIZAOn6uzuv",
+      "artist": "Yerin Baek",
+      "played": "2027-01-01T05:30:44.825Z"
+    },
+    {
+      "name": "Popo (How deep is our love?)",
+      "url": "https://open.spotify.com/track/6hQHOFxszCnn9Fsodazpcn",
+      "artist": "Yerin Baek",
+      "played": "2027-01-01T05:26:46.145Z"
+    },
+    {
+      "name": "Maybe It’s Not Our Fault",
+      "url": "https://open.spotify.com/track/5fuOfU241WSA328TgwsFgj",
+      "artist": "Yerin Baek",
+      "played": "2027-01-01T05:22:14.851Z"
+    },
+    {
       "name": "Across the universe",
       "url": "https://open.spotify.com/track/1GKBErugdKLIwdqgNj9Kqt",
       "artist": "Yerin Baek",
@@ -17,48 +59,6 @@
       "url": "https://open.spotify.com/track/7JQH2lBMZ10ztDnpoeq6Ki",
       "artist": "데이먼스 이어 Damons year",
       "played": "2026-12-31T21:27:21.584Z"
-    },
-    {
-      "name": "Untitled_07",
-      "url": "https://open.spotify.com/track/1bSAspotm9OlsNwtqW3g0v",
-      "artist": "데이먼스 이어 Damons year",
-      "played": "2026-12-31T21:24:35.885Z"
-    },
-    {
-      "name": "14:30",
-      "url": "https://open.spotify.com/track/2dQ4DGm659qYqQv1yy8XPu",
-      "artist": "데이먼스 이어 Damons year",
-      "played": "2026-12-31T21:22:14.549Z"
-    },
-    {
-      "name": "tolerate it",
-      "url": "https://open.spotify.com/track/0PurA4JVJ8YQgSVopY8fn6",
-      "artist": "Taylor Swift",
-      "played": "2026-12-31T21:03:23.854Z"
-    },
-    {
-      "name": "All Too Well (10 Minute Version) (Taylor's Version) (From The Vault)",
-      "url": "https://open.spotify.com/track/5enxwA8aAbwZbf5qCHORXi",
-      "artist": "Taylor Swift",
-      "played": "2026-12-31T18:35:27.446Z"
-    },
-    {
-      "name": "purple",
-      "url": "https://open.spotify.com/track/4XYCWx98N3h7Y4FtDFmpd5",
-      "artist": "Olivia Rodrigo",
-      "played": "2026-12-31T18:35:18.703Z"
-    },
-    {
-      "name": "Reflections",
-      "url": "https://open.spotify.com/track/2xql0pid3EUwW38AsywxhV",
-      "artist": "The Neighbourhood",
-      "played": "2026-12-31T15:53:57.891Z"
-    },
-    {
-      "name": "All I Want - From \"High School Musical: The Musical: The Series\"",
-      "url": "https://open.spotify.com/track/4Yxc55NX3tAXC2mHRAhtcW",
-      "artist": "Olivia Rodrigo, Disney",
-      "played": "2026-12-31T15:50:37.660Z"
     }
   ],
   "artists": [
@@ -154,8 +154,5 @@
       "url": "https://open.spotify.com/track/6A46jG17UumVQLqodsFxuV",
       "artist": "Men I Trust"
     }
-  ],
-  "current": {
-    "checkedAt": "2027-01-01T03:46:47.209Z"
-  }
+  ]
 }
