@@ -63,10 +63,10 @@ function showTrack() {
   const song = selected ? recent[selected - 1] : playing ? current.track : null
   const title = element('song-title')
   const play = element('play')
-  const status = element('playback-check')
   const idle = current?.track ? 'Waiting for the next Spotify check' : 'Nothing playing'
   const name = song?.name || (current === undefined ? 'Checking Spotify…' : current ? idle : 'Playback unavailable')
   if (title.textContent !== name) title.textContent = name
+  title.title = name
   const artist = element('song-artist')
   if (artist.textContent !== (song?.artist || '')) artist.textContent = song?.artist || ''
   for (const link of [title, play]) {
@@ -79,8 +79,6 @@ function showTrack() {
   play.setAttribute('aria-disabled', String(!play.hasAttribute('href')))
   element('previous').disabled = selected >= recent.length
   element('next').disabled = selected === 0
-  status.textContent = selected ? 'Recent track · ' + selected + ' of ' + recent.length :
-    'Spotify · Updates every 5 seconds'
   const bar = document.querySelector('.player-progress')
   const times = document.querySelector('.player-times')
   bar.hidden = times.hidden = !playing || !current.duration
