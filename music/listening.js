@@ -74,12 +74,14 @@ function showCover(url) {
 function showTrack() {
   clearInterval(progressTimer)
   const playing = !selected && current?.track && Date.now() < Date.parse(current.endsAt)
-  const song = selected ? recent[selected - 1] : playing ? current.track : null
+  const song = selected ? recent[selected - 1] : current?.track
+  const heading = element('playback-heading')
+  const label = selected ? 'Recent track' : song && !playing ? 'Last played' : 'Now playing'
+  if (heading.textContent !== label) heading.textContent = label
   showCover(song?.cover)
   const title = element('song-title')
   const play = element('play')
-  const idle = current?.track ? 'Waiting for the next Spotify check' : 'Nothing playing'
-  const name = song?.name || (current === undefined ? 'Checking Spotify…' : current ? idle : 'Playback unavailable')
+  const name = song?.name || (current === undefined ? 'Checking Spotify…' : current ? 'Nothing playing' : 'Playback unavailable')
   if (title.textContent !== name) title.textContent = name
   title.title = name
   const artist = element('song-artist')
@@ -133,15 +135,23 @@ async function checkLive() {
       track: data,
       duration: data.duration,
       endsAt: new Date(data.checkedAt + data.duration - data.progress).toISOString()
-    } : {}
-    if (previous !== current.track?.url) selected = 0
+    } : { track: lastPlayed(data) }
+    if (data.playing && previous !== current.track?.url) selected = 0
     if (!selected) showTrack()
   } catch {
-    current = null
+    current = current?.track ? { track: current.track } : null
     if (!selected) showTrack()
   }
   checking = false
   refreshTimer = setTimeout(checkLive, 5000)
+}
+
+function lastPlayed(data) {
+  const previous = current?.track
+  if (!data.url) return previous || recent[0]
+  if (!data.played || !previous) return data
+  const lastSeen = previous.checkedAt || Date.parse(previous.played)
+  return lastSeen > Date.parse(data.played) ? previous : data
 }
 
 async function loadListening() {
@@ -151,6 +161,7 @@ async function loadListening() {
     const data = await response.json()
     lists.forEach(id => renderListening(id, data[id]))
     recent = data.recent
+    if (current && !current.track) current.track = recent[0]
   } catch {
     lists.forEach(id => renderListening(id, [], 'Listening data is temporarily unavailable.'))
   }
