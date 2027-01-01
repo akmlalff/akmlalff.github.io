@@ -1,6 +1,12 @@
 {
   "recent": [
     {
+      "name": "whatsapp",
+      "url": "https://open.spotify.com/track/6uMwzevNCIndaYgeJFY1bK",
+      "artist": "julydata",
+      "played": "2027-01-01T12:59:46.094Z"
+    },
+    {
       "name": "Suddenly - Digging Club Seoul Version",
       "url": "https://open.spotify.com/track/4Z4B89t6T8Y39pme9fYaSn",
       "artist": "Yerin Baek",
@@ -53,12 +59,6 @@
       "url": "https://open.spotify.com/track/6hQHOFxszCnn9Fsodazpcn",
       "artist": "Yerin Baek",
       "played": "2027-01-01T05:26:46.145Z"
-    },
-    {
-      "name": "Maybe It’s Not Our Fault",
-      "url": "https://open.spotify.com/track/5fuOfU241WSA328TgwsFgj",
-      "artist": "Yerin Baek",
-      "played": "2027-01-01T05:22:14.851Z"
     }
   ],
   "artists": [
@@ -75,12 +75,12 @@
       "url": "https://open.spotify.com/artist/06HL4z0CvFAxyc27GXpf02"
     },
     {
-      "name": "The 1975",
-      "url": "https://open.spotify.com/artist/3mIj9lX2MWuHmhNCA7LSCW"
-    },
-    {
       "name": "Yerin Baek",
       "url": "https://open.spotify.com/artist/6dhfy4ByARPJdPtMyrUYJK"
+    },
+    {
+      "name": "The 1975",
+      "url": "https://open.spotify.com/artist/3mIj9lX2MWuHmhNCA7LSCW"
     },
     {
       "name": "LANY",
