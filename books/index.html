@@ -138,7 +138,7 @@
         <section class="content article">
           <section class="book-section" aria-label="Books">
             <div class="book-toolbar">
-              <a class="goodreads-link" href="https://www.goodreads.com/review/list/118685087?ref=nav_mybooks" target="_blank" rel="noopener">View Goodreads</a>
+              <a class="goodreads-link" href="https://www.goodreads.com/review/list/118685087-akmal-aliff?shelf=read" target="_blank" rel="noopener">View Goodreads</a>
             </div>
             <div class="book-grid" id="bookGrid" aria-live="polite"></div>
           </section>
@@ -163,6 +163,10 @@
           card.rel = "noopener";
 
           const cover = document.createElement("img");
+          cover.onerror = () => {
+            cover.onerror = null;
+            if (book.thumbnail) cover.src = book.thumbnail;
+          };
           cover.src = book.cover;
           cover.alt = book.title + " cover";
           cover.loading = "lazy";
@@ -196,7 +200,7 @@
           const data = await response.json();
           renderBooks(data.books || []);
         } catch (error) {
-          document.querySelector("#bookGrid").replaceChildren();
+          document.querySelector("#bookGrid").textContent = "Books are temporarily unavailable. Please try again later.";
         }
       }
 

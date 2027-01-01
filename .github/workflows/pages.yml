@@ -1,4 +1,4 @@
-name: Publish site and refresh Spotify
+name: Publish site and refresh Spotify and Goodreads
 
 on:
   push:
@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  spotify:
+  refresh:
     if: github.ref == 'refs/heads/main' && github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -30,7 +30,13 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
+      - name: Refresh Goodreads shelf
+        id: books
+        continue-on-error: true
+        run: node tools/update-goodreads-books.mjs
       - name: Refresh listening lists
+        id: music
+        continue-on-error: true
         env:
           SPOTIFY_CLIENT_ID: ${{ vars.SPOTIFY_CLIENT_ID }}
           SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
@@ -38,22 +44,25 @@ jobs:
       - name: Save changed lists
         id: save
         run: |
-          if git diff --quiet -- music/listening.json; then
+          if git diff --quiet -- music/listening.json books/books.json; then
             echo "Already up to date."
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- music/listening.json
-          git commit -m 'Update Spotify listening lists'
+          git add -- music/listening.json books/books.json
+          git commit -m 'Refresh site listening and reading lists'
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Report failed refreshes
+        if: steps.books.outcome == 'failure' || steps.music.outcome == 'failure'
+        run: exit 1
 
   build:
-    needs: spotify
+    needs: refresh
     if: >-
       always() && !cancelled() && github.ref == 'refs/heads/main' &&
-      (github.event_name != 'schedule' || needs.spotify.outputs.changed == 'true')
+      (github.event_name != 'schedule' || needs.refresh.outputs.changed == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
