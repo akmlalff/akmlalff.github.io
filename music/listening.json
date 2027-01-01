@@ -1,6 +1,24 @@
 {
   "recent": [
     {
+      "name": "Suddenly - Digging Club Seoul Version",
+      "url": "https://open.spotify.com/track/4Z4B89t6T8Y39pme9fYaSn",
+      "artist": "Yerin Baek",
+      "played": "2027-01-01T11:34:59.435Z"
+    },
+    {
+      "name": "Datoom",
+      "url": "https://open.spotify.com/track/68AKufq8YEqHEPbViaXona",
+      "artist": "Yerin Baek",
+      "played": "2027-01-01T07:24:20.807Z"
+    },
+    {
+      "name": "불청객",
+      "url": "https://open.spotify.com/track/28WctYFXTOeQm4FTYgENyp",
+      "artist": "DEAN",
+      "played": "2027-01-01T06:16:55.094Z"
+    },
+    {
       "name": "in the middle",
       "url": "https://open.spotify.com/track/3w38LjrnwwmRBNaaVjn5Ls",
       "artist": "Yerin Baek",
@@ -41,24 +59,6 @@
       "url": "https://open.spotify.com/track/5fuOfU241WSA328TgwsFgj",
       "artist": "Yerin Baek",
       "played": "2027-01-01T05:22:14.851Z"
-    },
-    {
-      "name": "Across the universe",
-      "url": "https://open.spotify.com/track/1GKBErugdKLIwdqgNj9Kqt",
-      "artist": "Yerin Baek",
-      "played": "2026-12-31T23:39:52.488Z"
-    },
-    {
-      "name": "Love Shine",
-      "url": "https://open.spotify.com/track/467zSU1hr4OF3Zq5zVX3Dt",
-      "artist": "LEEHEESANG",
-      "played": "2026-12-31T21:31:58.800Z"
-    },
-    {
-      "name": "yours",
-      "url": "https://open.spotify.com/track/7JQH2lBMZ10ztDnpoeq6Ki",
-      "artist": "데이먼스 이어 Damons year",
-      "played": "2026-12-31T21:27:21.584Z"
     }
   ],
   "artists": [
@@ -79,6 +79,10 @@
       "url": "https://open.spotify.com/artist/3mIj9lX2MWuHmhNCA7LSCW"
     },
     {
+      "name": "Yerin Baek",
+      "url": "https://open.spotify.com/artist/6dhfy4ByARPJdPtMyrUYJK"
+    },
+    {
       "name": "LANY",
       "url": "https://open.spotify.com/artist/49tQo2QULno7gxHutgccqF"
     },
@@ -97,10 +101,6 @@
     {
       "name": "beabadoobee",
       "url": "https://open.spotify.com/artist/35l9BRT7MXmM8bv2WDQiyB"
-    },
-    {
-      "name": "Daniel Caesar",
-      "url": "https://open.spotify.com/artist/20wkVLutqVOYrc0kxFs7rA"
     }
   ],
   "tracks": [
@@ -131,7 +131,7 @@
     },
     {
       "name": "Love Options",
-      "url": "https://open.spotify.com/track/4Yh1rgdO90o68xTTBDJZNu",
+      "url": "https://open.spotify.com/track/63gCdrDtZlt1PMIGrzYEqt",
       "artist": "BESTie"
     },
     {
