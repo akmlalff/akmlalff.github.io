@@ -1503,7 +1503,7 @@ body, :root[data-theme="light"] body {
   padding: clamp(2rem, 5vw, 4.5rem) 1.5rem 5rem;
 }
 
-.layout:not(:has(.right-rail)), .topbar:has(.section-title) {
+.layout:not(:has(.right-rail)) {
   max-width: 62rem;
 }
 
@@ -1519,10 +1519,6 @@ body, :root[data-theme="light"] body {
   font: normal clamp(3rem, 6vw, 5.5rem)/1.05 Georgia, serif;
   margin: 0;
   letter-spacing: -.06em;
-}
-
-.article > .section-title {
-  margin-bottom: 2.5rem;
 }
 
 .search, .filter-bar select, .filter-reset {
@@ -1671,23 +1667,39 @@ body, :root[data-theme="light"] body {
 }
 
 /* Categories */
-.archive-banner, .archive {
+.section-banner, .archive {
   max-width: 68rem;
   margin-inline: auto;
 }
 
-.archive-banner {
+.section-banner {
   display: flex;
   align-items: center;
   padding: 0 5%;
   min-height: clamp(10rem, 20vw, 16rem);
-  background: #e7b780 url("assets/categories.webp") center 55% / cover;
+  background: #e7b780 var(--art) center 55% / cover;
+  margin-bottom: 2.5rem;
   border-radius: .6rem;
   color: #211b14;
 }
 
+.banner-home { --art: url("assets/home.webp"); }
+.banner-categories { --art: url("assets/categories.webp"); }
+.banner-music { --art: url("assets/music.webp"); }
+.banner-movies { --art: url("assets/movies.webp"); }
+.banner-books { --art: url("assets/books.webp"); }
+.banner-about { --art: url("assets/about.webp"); }
+
+.section-banner:not(.banner-categories) {
+  max-width: 62rem;
+}
+
+.home-tools .search {
+  width: 100%;
+  margin-bottom: .6rem;
+}
+
 .archive {
-  margin-top: 2.5rem;
   display: grid;
   grid-template-columns: minmax(15rem, 29%) minmax(0, 1fr);
   gap: clamp(2rem, 6vw, 5rem);
@@ -1797,18 +1809,26 @@ body, :root[data-theme="light"] body {
     column-gap: .4rem;
   }
 
-  .archive-banner {
+  .section-banner {
     background-position: 64% center;
+    margin-bottom: 1.5rem;
   }
 
-  .archive-banner h1 {
+  .section-banner h1 {
     font-size: clamp(2.2rem, 10vw, 3.6rem);
+  }
+
+  .banner-home {
+    background-position: 55% center;
+  }
+
+  .banner-home h1 {
+    transform: translateY(-.5em);
   }
 
   .archive {
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
-    margin-top: 1.5rem;
   }
 
   .archive-events { display: none; }
