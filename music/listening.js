@@ -57,10 +57,25 @@ function clock(ms) {
   return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
 }
 
+function showCover(url) {
+  const cover = element('song-cover')
+  if (!/^https:\/\/i\.scdn\.co\/image\/[a-zA-Z0-9]+$/.test(url)) {
+    cover.hidden = true
+    cover.removeAttribute('src')
+    return
+  }
+  if (cover.src === url) return
+  cover.hidden = true
+  cover.onload = () => { cover.hidden = false }
+  cover.onerror = () => { cover.hidden = true }
+  cover.src = url
+}
+
 function showTrack() {
   clearInterval(progressTimer)
   const playing = !selected && current?.track && Date.now() < Date.parse(current.endsAt)
   const song = selected ? recent[selected - 1] : playing ? current.track : null
+  showCover(song?.cover)
   const title = element('song-title')
   const play = element('play')
   const idle = current?.track ? 'Waiting for the next Spotify check' : 'Nothing playing'

@@ -85,6 +85,18 @@
       .player-song {
         min-width: 0;
         display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: clamp(.5rem, 1.6cqw, 1rem);
+      }
+      .player-song:has(img[hidden]) { grid-template-columns: minmax(0, 1fr); }
+      .player-song img {
+        width: clamp(2.6rem, 8cqw, 4.75rem);
+        aspect-ratio: 1;
+        object-fit: contain;
+      }
+      .player-details {
+        display: grid;
         grid-template-columns: minmax(0, 1fr);
         align-content: center;
         gap: .15rem;
@@ -211,9 +223,12 @@
               <div class="player-header">
                 <a href="#recent" aria-label="Recent tracks" title="Recent tracks">☰</a>
                 <div class="player-song" aria-live="polite">
-                  <h2 class="page-title">Now playing</h2>
-                  <a id="song-title">Checking Spotify…</a>
-                  <small id="song-artist"></small>
+                  <img id="song-cover" alt="" hidden>
+                  <div class="player-details">
+                    <h2 class="page-title">Now playing</h2>
+                    <a id="song-title">Checking Spotify…</a>
+                    <small id="song-artist"></small>
+                  </div>
                 </div>
                 <a href="https://open.spotify.com/user/22ixrbtx4wsrufvosaf2gf3ty" aria-label="Spotify profile" title="Spotify profile">↗</a>
               </div>
@@ -256,6 +271,6 @@
     </main>
     <script src="../posts-data.js?v=4kamai-1"></script>
     <script src="../script.js?v=4kamai-1"></script>
-    <script src="./listening.js?v=gold-player"></script>
+    <script src="./listening.js?v=album-art"></script>
   </body>
 </html>
